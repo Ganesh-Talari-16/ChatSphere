@@ -9,8 +9,9 @@ const VerifyEmail: React.FC = () => {
   const navigate = useNavigate();
 
   const initialEmail = location.state?.email || '';
+  const devCode = location.state?.devCode || '';
   const [email, setEmail] = useState(initialEmail);
-  const [code, setCode] = useState('');
+  const [code, setCode] = useState(devCode);
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -51,6 +52,23 @@ const VerifyEmail: React.FC = () => {
           <h1 className="text-2xl font-bold">Verify your Email</h1>
           <p className="text-sm text-slate-400">We have sent a 6-digit code to your inbox</p>
         </div>
+
+        {devCode && (
+          <div className="bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 p-4 rounded-xl text-xs space-y-1.5 shadow-lg backdrop-blur-md">
+            <div className="font-semibold text-indigo-400 flex items-center justify-between">
+              <span>⚡ Development Mode (Mock Email)</span>
+              <span className="text-[10px] uppercase bg-indigo-500/20 text-indigo-300 px-2 py-0.5 rounded font-mono">
+                Auto-filled
+              </span>
+            </div>
+            <div className="text-slate-300">
+              Your OTP verification code is:{' '}
+              <span className="font-mono font-bold text-white text-base tracking-wider bg-slate-950 px-2 py-0.5 rounded border border-indigo-500/30 select-all">
+                {devCode}
+              </span>
+            </div>
+          </div>
+        )}
 
         {error && (
           <div className="flex items-center space-x-2 bg-red-500/10 border border-red-500/20 text-red-400 p-3 rounded-lg text-sm">

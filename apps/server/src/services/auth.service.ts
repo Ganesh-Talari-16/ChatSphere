@@ -65,6 +65,7 @@ export class AuthService {
       email: user.email,
       isVerified: user.isVerified,
       profile: user.profile,
+      devCode: !env.SMTP_USER || !env.SMTP_PASS ? verificationCode : undefined,
     };
   }
 

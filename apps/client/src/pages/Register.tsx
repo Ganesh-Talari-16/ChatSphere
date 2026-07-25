@@ -18,8 +18,9 @@ const Register: React.FC = () => {
     setLoading(true);
 
     try {
-      await axios.post('/api/v1/auth/register', { email, password, displayName });
-      navigate('/verify-email', { state: { email } });
+      const response = await axios.post('/api/v1/auth/register', { email, password, displayName });
+      const devCode = response.data?.data?.devCode;
+      navigate('/verify-email', { state: { email, devCode } });
     } catch (err) {
       if (axios.isAxiosError(err)) {
         setError(err.response?.data?.message || 'Registration failed. Try again.');
