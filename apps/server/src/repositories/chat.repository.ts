@@ -32,9 +32,6 @@ export class ChatRepository {
         isGroup,
         name,
         userIds: memberIds,
-        users: {
-          connect: memberIds.map((id) => ({ id })),
-        },
       },
       include: {
         users: {
@@ -218,9 +215,6 @@ export class ChatRepository {
         avatarUrl,
         adminIds,
         userIds: memberIds,
-        users: {
-          connect: memberIds.map((id) => ({ id })),
-        },
         settings: { adminsOnly: false },
       },
       include: {

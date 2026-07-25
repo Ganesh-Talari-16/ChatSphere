@@ -21,19 +21,25 @@ export class UserRepository {
     displayName: string,
     verificationCode: string,
   ) {
-    return prisma.user.create({
+    const user = await prisma.user.create({
       data: {
         email,
         passwordHash,
         verificationCode,
-        profile: {
-          create: {
-            displayName,
-          },
-        },
       },
-      include: { profile: true },
     });
+
+    const profile = await prisma.profile.create({
+      data: {
+        userId: user.id,
+        displayName,
+      },
+    });
+
+    return {
+      ...user,
+      profile,
+    };
   }
 
   async verifyUser(id: string) {
@@ -140,7 +146,7 @@ export class UserRepository {
   async logAudit(userId: string | null, action: string, ipAddress: string, userAgent: string) {
     return prisma.auditLog.create({
       data: {
-        userId,
+        userId: userId || undefined,
         action,
         ipAddress,
         userAgent,
